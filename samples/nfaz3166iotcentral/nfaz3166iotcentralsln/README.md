@@ -1,6 +1,6 @@
 # AZ3166 on Azure IoT Central (nanoFramework) + OLED dashboard
 
-> **Updated for firmware 2.0.0.0** (nanoFramework rebuilt on the latest nf-interpreter `main`). The NuGet packages
+> **For firmware 2.x** (2.1.0.0 or 2.0.0.0, nanoFramework rebuilt on nf-interpreter `main`). The NuGet packages
 > now match its native libraries (System.Net 100.2.0.14, System.Device.Wifi 100.0.6.6; the others are unchanged), so
 > **this version doesn't deploy to the 1.x firmware**. For 1.x firmware use the samples of release `v1.2.0.0`.
 > If Visual Studio rejects the packages, update the nanoFramework extension.
@@ -18,7 +18,7 @@ No Azure client library is used (the app speaks MQTT itself, see `Sas.cs`), so i
 
 ## 1. Firmware: the TLS build
 
-Flash the **TLS** firmware 2.0.0.0 (`firmware/2.0.0.0-TLS`). The no-TLS firmware can't connect.
+Flash the **TLS** firmware 2.1.0.0 or 2.0.0.0 (`firmware/2.1.0.0-TLS`). The no-TLS firmware can't connect.
 *Device Capabilities* in Visual Studio's Device Explorer should show the version you flashed.
 
 ## 2. IoT Central (once)

@@ -1,6 +1,6 @@
 # AZ3166 WiFi Test Sample for nanoFramework
 
-> **Updated for firmware 2.0.0.0** (nanoFramework rebuilt on the latest nf-interpreter `main`). The NuGet packages
+> **For firmware 2.x** (2.1.0.0 or 2.0.0.0, nanoFramework rebuilt on nf-interpreter `main`). The NuGet packages
 > now match its native libraries (System.Net 100.2.0.14, System.Device.Wifi 100.0.6.6; the others are unchanged), so
 > **this version doesn't deploy to the 1.x firmware**. For 1.x firmware use the samples of release `v1.2.0.0`.
 > If Visual Studio rejects the packages, update the nanoFramework extension.
@@ -45,7 +45,7 @@ private const string WIFI_PASSWORD = "YourWiFiPassword";
 
 ### 2. Flash nanoFramework Firmware
 
-Flash the Wi-Fi firmware from `firmware/2.0.0.0-NoTLS` (or `-TLS`) with STM32CubeProgrammer, see the main README.
+Flash the Wi-Fi firmware from `firmware/2.1.0.0-NoTLS` (or `-TLS`) with STM32CubeProgrammer, see the main README.
 Don't use `nanoff --update`: it installs the official firmware, which has no Wi-Fi.
 
 ### 3. NuGet Packages

@@ -10,23 +10,23 @@ An **unofficial community build** of [.NET nanoFramework](https://nanoframework.
 
 | Folder | |
 |---|---|
-| [`firmware/2.0.0.0-TLS`](firmware/2.0.0.0-TLS) | Firmware **with TLS**: HTTPS, MQTT over TLS, Azure IoT Hub / IoT Central |
-| [`firmware/2.0.0.0-NoTLS`](firmware/2.0.0.0-NoTLS) | Firmware **without TLS**: Wi-Fi and plain TCP/UDP (e.g. MQTT on port 1883), smaller |
+| [`firmware/2.1.0.0-TLS`](firmware/2.1.0.0-TLS) | Firmware **with TLS**: HTTPS, MQTT over TLS, Azure IoT Hub / IoT Central |
+| [`firmware/2.1.0.0-NoTLS`](firmware/2.1.0.0-NoTLS) | Firmware **without TLS**: Wi-Fi and plain TCP/UDP (e.g. MQTT on port 1883), smaller |
 | [`samples/`](samples) | Five Visual Studio solutions with their NuGet packages included (see below) |
 | [`LICENSES/`](LICENSES) | Licences and notices of the components in the firmware |
 
 Checksums are in each firmware folder's `SHA256SUMS`.
 
-## Firmware 2.0.0.0
+## Firmware 2.1.0.0
 
-Built from the latest `nanoframework/nf-interpreter` (`main`, October 2026) with Wi-Fi support for this board added.
+Built from the latest `nanoframework/nf-interpreter` (`main`, November 2026, commit `c84b3747a`) with Wi-Fi support for this board added.
 
-| | 2.0.0.0 TLS | 2.0.0.0 NoTLS |
+| | 2.1.0.0 TLS | 2.1.0.0 NoTLS |
 |---|---|---|
 | Wi-Fi, DHCP, DNS, SNTP time, TCP/UDP sockets | yes | yes |
 | Plain MQTT (port 1883), HTTP | yes | yes |
 | TLS 1.2 client (HTTPS, MQTT over TLS port 8883, Azure IoT Hub / Central) | yes | no |
-| nanoCLR size (of 720 KB) | 662 KB | 488 KB |
+| nanoCLR size (of 720 KB) | 650 KB | 490 KB |
 | Flash for your app | 256 KB | 256 KB |
 
 **Inside:** ChibiOS 21.11.x, lwIP 2.1.3, mbedTLS 3.6.7 (TLS build), built with the Arm GNU Toolchain 15.2.rel1.
@@ -47,12 +47,17 @@ Built from the latest `nanoframework/nf-interpreter` (`main`, October 2026) with
 Also included: System.Math, System.Device.Pwm, System.Device.Spi, System.IO.Ports, nanoFramework.System.Text, nanoFramework.Hardware.Stm32,
 nanoFramework.Networking.Sntp. Not included: ADC, DAC, CAN, SD card, file system.
 
-**Changes from 1.2.0.0:**
+**Changes from 2.0.0.0:**
+* Rebuilt on a newer nanoFramework `main` (November 2026). The Wi-Fi support is unchanged.
+* Same native library versions as 2.0.0.0: the samples and apps built for 2.0.0.0 work as they are.
+* Same flash layout: no chip erase needed, the stored Wi-Fi network is kept.
+
+**Changes from 1.2.0.0 (in 2.0.0.0):**
 * Based on the current nanoFramework (Kconfig build configuration), mbedTLS 3.6.0 → 3.6.7.
 * Newer System.Net (100.2.0.14) and System.Device.Wifi (100.0.6.6) native libraries: apps need the matching NuGet packages (the samples here have them).
 * The Wi-Fi driver follows upstream's structure for Wi-Fi chips (it sits next to the Pico W and ISM43362 drivers).
 * No debug output from the Wi-Fi driver and no LED blinking (1.x blinked the RGB LED for each frame and wrote `[WiFi]` / `[TLS]` lines).
-* Same flash layout: moving between 1.2.0.0 and 2.0.0.0 keeps the stored Wi-Fi network.
+* Same flash layout: moving between 1.2.0.0 and 2.x keeps the stored Wi-Fi network.
 
 ## Quick start
 
@@ -62,12 +67,12 @@ nanoFramework.Networking.Sntp. Not included: ADC, DAC, CAN, SD card, file system
    * *Erasing & Programming*: program the **nanoBooter** `.hex`, then the **nanoCLR** `.hex` (tick *Verify programming*), then press RESET.
    * Or from the command line, in the firmware folder:
      ```
-     STM32_Programmer_CLI -c port=SWD -d nanoBooter-2.0.0.0-TLS.hex -v -d nanoCLR-2.0.0.0-TLS.hex -v -rst
+     STM32_Programmer_CLI -c port=SWD -d nanoBooter-2.1.0.0-TLS.hex -v -d nanoCLR-2.1.0.0-TLS.hex -v -rst
      ```
-     (NoTLS: `nanoBooter-2.0.0.0-NO-TLS.hex` and `nanoCLR-2.0.0.0-NO-TLS.hex`)
+     (NoTLS: `nanoBooter-2.1.0.0-NO-TLS.hex` and `nanoCLR-2.1.0.0-NO-TLS.hex`)
    * Do a **full chip erase** first (`STM32_Programmer_CLI -c port=SWD -e all`) if the board ran a different firmware, for example the original MXCHIP one.
    * Flash layout: nanoBooter 0x08000000 (32 KB), configuration 0x08008000 (16 KB), nanoCLR 0x0800C000 (720 KB), your app 0x080C0000 (256 KB).
-   * Check: Visual Studio, Device Explorer, *Device Capabilities*: CLR version **2.0.0.0**.
+   * Check: Visual Studio, Device Explorer, *Device Capabilities*: CLR version **2.1.0.0**.
    * If an app hangs the board at start: hold **button A** while pressing RESET, then *Erase App* in Device Explorer (or erase sectors 10-11).
 3. **Run a sample.** Install the [nanoFramework Visual Studio extension](https://marketplace.visualstudio.com/items?itemName=nanoframework.nanoFramework-VS2022-Extension),
    open a sample's `.sln`, edit the settings at the top of `Program.cs`, *Rebuild*, F5.
@@ -98,10 +103,12 @@ Each sample has its own README with the setup steps.
   Trust one root at a time, as the IoT Central sample does.
 * Includes a fix for upstream's ChibiOS I2C code: a second `I2cDevice` on the same bus no longer crashes the CLR (the OLED and the sensors share I2C1).
 
-## Previous version
+## Previous versions
+
+Firmware 2.0.0.0 (based on nf-interpreter `main` `5eb90623a`, October 2026) is in the release tag [`v2.0.0.0`](https://github.com/apead/az3166-nanoframework/tree/v2.0.0.0). It uses the same samples as 2.1.0.0.
 
 Firmware 1.2.0.0 (based on nf-interpreter `5ee25586`, October 2025) and the samples for it are in the release tag [`v1.2.0.0`](https://github.com/apead/az3166-nanoframework/tree/v1.2.0.0).
-The 1.2.0.0 samples don't deploy to 2.0.0.0 and the 2.0.0.0 samples don't deploy to 1.2.0.0 (different System.Net / System.Device.Wifi native versions).
+The 1.2.0.0 samples don't deploy to 2.x and the 2.x samples don't deploy to 1.2.0.0 (different System.Net / System.Device.Wifi native versions).
 
 ## Firmware source
 
